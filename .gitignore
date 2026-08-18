@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+server/ngram_trained.pkl
+/tmp/
+*.log

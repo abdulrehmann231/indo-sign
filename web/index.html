@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISINDO Trans — Sign → Indonesian / English</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>👐 BISINDO&nbsp;Trans</h1>
+    <p class="tag">Indonesian Sign Language → Indonesian &amp; English · live camera demo</p>
+  </header>
+
+  <main>
+    <section class="camera-col">
+      <div class="video-wrap">
+        <video id="video" playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="camStatus" class="cam-status">Camera off</div>
+        <div class="hold-bar"><div id="holdFill"></div></div>
+      </div>
+
+      <div class="detect-row">
+        <div class="detect-box">
+          <span class="label">Detected gesture</span>
+          <strong id="detected">—</strong>
+        </div>
+        <div class="detect-box">
+          <span class="label">Fingers</span>
+          <strong id="fingerCode">·····</strong>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="primary">▶ Start camera</button>
+        <button id="stopBtn" disabled>■ Stop</button>
+      </div>
+      <p class="hint">Hold a handshape steady ~1s to add its gloss. Camera runs entirely in your browser.</p>
+    </section>
+
+    <section class="panel-col">
+      <div class="glosses">
+        <div class="glosses-head">
+          <span class="label">Gloss sequence (recognized signs)</span>
+          <div>
+            <button id="undoBtn" class="mini">⌫ Undo</button>
+            <button id="clearBtn" class="mini">Clear</button>
+          </div>
+        </div>
+        <div id="glossList" class="gloss-list"><em class="ph">Sign or tap a word below…</em></div>
+      </div>
+
+      <div class="palette">
+        <span class="label">Or tap words to build a sentence</span>
+        <div id="paletteBtns" class="palette-btns"></div>
+      </div>
+
+      <div class="translate-row">
+        <label>Decoding
+          <select id="method">
+            <option value="beam">beam (stable)</option>
+            <option value="nucleus">nucleus (varied)</option>
+          </select>
+        </label>
+        <button id="translateBtn" class="primary">Translate →</button>
+      </div>
+
+      <div class="output">
+        <div class="out-card id">
+          <div class="out-head">🇮🇩 Bahasa Indonesia</div>
+          <div id="outId" class="out-text">—</div>
+        </div>
+        <div class="out-card en">
+          <div class="out-head">🇬🇧 English</div>
+          <div id="outEn" class="out-text">—</div>
+        </div>
+      </div>
+      <div id="note" class="note"></div>
+    </section>
+  </main>
+
+  <section class="legend">
+    <span class="label">Gesture cheat-sheet</span>
+    <div id="legendGrid" class="legend-grid"></div>
+    <p class="disclaimer">
+      <strong>How this works:</strong> the camera + hand tracking is real and live (Google MediaPipe, in-browser).
+      Mapping a handshape to a sign here is a <em>simplified rule-based demo</em> — real BISINDO recognition needs a trained
+      vision model, which the <code>bisindo-trans</code> package does <em>not</em> include. The recognized gloss tokens are sent to the
+      <strong>actual <code>bisindo-trans</code></strong> package, which turns them into fluent Indonesian; a small dictionary then renders English.
+    </p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
